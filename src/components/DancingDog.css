@@ -1,0 +1,78 @@
+@import '../styles/animations.css';
+
+.dog-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 20px;
+}
+
+.dog-wrapper {
+  width: 220px;
+  height: 260px;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  will-change: transform;
+  cursor: pointer;
+  filter: drop-shadow(0 0 22px rgba(245, 158, 11, 0.45));
+  transition: filter 0.3s ease;
+}
+
+.dog-wrapper:hover {
+  filter: drop-shadow(0 0 32px rgba(251, 146, 60, 0.75));
+}
+
+.dog-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dance-wag    { animation-name: wag; }
+.dance-jump   { animation-name: jump; }
+.dance-spin   { animation-name: spin; }
+.dance-zoomie { animation-name: zoomie; }
+
+/* Shadow */
+.shadow {
+  width: 130px;
+  height: 22px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  margin-top: 4px;
+  animation: shadow-pulse infinite ease-in-out;
+}
+
+/* Paw prints */
+.hearts {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 16px;
+  animation: heart-float 2.4s infinite ease-in-out;
+  animation-delay: var(--delay);
+}
+
+/* Tail wag indicator (subtle glow below tail area) */
+.tail-wag-indicator {
+  position: absolute;
+  top: 30%;
+  right: 10%;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #f59e0b, transparent);
+  border-radius: 50%;
+  animation: shadow-pulse infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Paused dim */
+.dog-wrapper[style*="paused"] {
+  filter: drop-shadow(0 0 8px rgba(100, 80, 40, 0.3)) grayscale(0.4);
+}
